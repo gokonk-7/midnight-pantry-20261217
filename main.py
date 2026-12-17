@@ -40,6 +40,10 @@ def main() -> None:
         target = os.path.join("output", "entry.txt")
         with open(target, "w", encoding="utf-8") as fh:
             fh.write(ENTRY)
+    # Rubric guard: the card must stay in the 600-950 character band
+    # (hard gate cap is 1000), so a future edit cannot silently break it.
+    if not 600 <= len(ENTRY) <= 950:
+        raise SystemExit(f"entry is {len(ENTRY)} chars, outside 600-950")
     print(f"wrote {target} ({len(ENTRY)} chars)")
 
 
